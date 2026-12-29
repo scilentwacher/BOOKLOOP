@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BookLoop</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#fff;--card:#fff;--ink:#2a1010;--mute:#6b5553;--green:#4A0E0E;--on:#FFF7F4;--line:#e6d9d5;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Work Sans',system-ui,sans-serif}
+header{background:#4A0E0E;color:#FFF7F4;padding:24px 20px 44px;border-radius:0 0 28px 28px}
+header>div,main{max-width:680px;margin:auto}
+main{padding:0 16px 100px}
+.brand{font:1.25rem 'Young Serif',Georgia,serif}
+h1,h2{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2rem,9vw,3rem);margin:32px 0 10px;max-width:12ch}h2{margin:36px 0 12px}
+header p{margin:0;opacity:.85}
+input,select,button,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input,select{width:100%}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.main{background:var(--green);color:var(--on);border-color:var(--green);font-weight:600}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}header :focus-visible{outline-color:#FFF7F4}
+#q{display:block;margin-top:-26px;border-radius:999px;padding:15px 22px;box-shadow:0 10px 28px #20040433}
+#shelf{display:flex;gap:8px;overflow-x:auto;padding:18px 2px}
+#shelf button{border-radius:999px;padding:8px 18px;flex:none}
+#shelf button[aria-pressed=true]{background:var(--green);color:var(--on);border-color:var(--green)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:24px 14px}
+.book{min-width:0;overflow-wrap:anywhere}
+.pic{display:flex;align-items:flex-end;width:100%;aspect-ratio:3/4;object-fit:cover;padding:14px;margin-bottom:10px;background:#4A0E0E;color:#FFF7F4;border-radius:4px 14px 14px 4px;box-shadow:inset 8px 0 0 #0003,0 10px 20px #2004042e;font:1.1rem/1.25 'Young Serif',Georgia,serif}
+.book p{margin:2px 0 6px;color:var(--mute);font-size:.85rem}
+.price{display:block;font-weight:600;font-size:1.15rem;color:var(--green)}
+.book a,.book button{display:block;width:100%;margin-top:6px;padding:8px;font-size:.85rem}
+form{display:grid;gap:14px;background:var(--card);padding:20px;border-radius:20px;border:1px solid var(--line)}label{display:grid;gap:5px;font-size:.9rem}
+.fab{position:fixed;right:16px;bottom:16px;margin-bottom:env(safe-area-inset-bottom,0px);border-radius:999px;padding:14px 22px;box-shadow:0 8px 24px #20040455}
+#list>p{grid-column:1/-1}
+.gal{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}.gal .pic{flex:0 0 100%;scroll-snap-align:start}
+.stack{display:block;width:100%;max-width:340px;margin:12px auto -6px}
+.promos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}.promos a{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;font:1.15rem/1.25 'Young Serif',Georgia,serif}.promos a+a{background:var(--green);color:var(--on)}
+footer{background:#4A0E0E;color:#FFF7F4;padding:28px 20px 96px;text-align:center}
+.fab,#shelf button[aria-pressed=true],.promos a+a{background:#FFAD94;border-color:#FFAD94;color:#3a0808}
+header{background:#fff;color:#2a1010;padding:0 20px 44px;border-radius:0}
+.brand{background:#4A0E0E;color:#fff;margin:0 -20px;padding:16px 20px}
+header :focus-visible{outline-color:#4A0E0E}
+#shelf{background:#4A0E0E;margin:18px -16px;padding:14px 16px}
+#shelf button{background:#fff;color:#2a1010;border-color:#fff}
+#q{border-color:#4A0E0E}
+#shelf button[aria-pressed=true]{background:#FFAD94;border-color:#FFAD94;color:#3a0808}
+#shelf :focus-visible{outline-color:#FFAD94}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+#viewer{width:min(94vw,520px);border:0;border-radius:16px;padding:12px;background:#111;color:#fff;text-align:center}#viewer::backdrop{background:#000c}#big{width:100%;max-height:65vh;object-fit:contain}#viewer div{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.gal img{cursor:zoom-in}
+.gal .pic{padding:0;object-fit:contain;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}dialog.box{width:min(94vw,520px);max-height:92vh;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:16px}
+#msgs{height:44vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.m.me{align-self:flex-end;background:#FFAD94;color:#3a0808}.m img{max-width:100%;display:block}
+</style>
+<header><div><div class="brand">BookLoop</div><h1>Pass your books on.</h1><p>New and used books. Chat without sharing your number.</p></div></header>
+<main>
+<input id="q" type="search" placeholder="Search title, subject or place">
+<div id="shelf"></div>
+<div class="row"><button id="sellBtn" class="main">Sell a book</button><button id="chatsBtn">My chats</button><button id="acct">Sign in</button></div>
+<select id="sub" hidden></select>
+<div id="list"></div>
+</main>
+<footer><p>Check the book before you pay. Meet in a public place. Other users see only your username and avatar. Chats are not end-to-end encrypted.</p></footer>
+
+<dialog class="box" id="auth"><form id="authF"><h2>Sign in</h2><label>Email (never shown)<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="8" required></label><button class="main" value="in">Sign in</button><button value="up">Create account</button><button type="button" class="x">Close</button><p class="err"></p></form></dialog>
+<dialog class="box" id="prof"><form id="profF"><h2>Your public identity</h2><label>Username (not your real name)<input name="username" pattern="[A-Za-z0-9_]{3,20}" required></label><label>Avatar<select name="avatar"><option>📘</option><option>🦉</option><option>🐼</option><option>🦊</option><option>🌸</option><option>🚀</option></select></label><button class="main">Save</button><p class="err"></p></form></dialog>
+<dialog class="box" id="sell"><form id="f"><h2>Your book</h2><label>Title<input name="t" required></label><label>Category<select name="c"></select></label><label>Subject or type<select name="g"></select></label><label>Or type your own subject<input name="o" maxlength="40"></label><label>Price (₹)<input name="p" type="number" min="0" required></label><label>Condition<select name="k"><option>New</option><option selected>Like new</option><option>Good</option><option>Marked or worn</option></select></label><label>Selling as<select name="s"><option>Individual</option><option>Distributor</option><option>Bulk reseller</option></select></label><label>Copies<input name="n" type="number" min="1" value="1" required></label><label>College or town<input name="l" required></label><label>Description<input name="details" maxlength="300"></label><label>Photos (up to 4)<input name="img" type="file" accept="image/*" multiple></label><button class="main">Save</button><button type="button" class="x">Close</button><p class="err"></p></form></dialog>
+<dialog class="box" id="inbox"><h2>My chats</h2><div id="chats"></div><button class="x">Close</button></dialog>
+<dialog class="box" id="chat"><strong id="who"></strong><div id="msgs"></div>
+<form id="send" class="row"><input name="body" maxlength="1000" placeholder="Message"><button class="main">Send</button></form>
+<label>Send a photo<input id="pic" type="file" accept="image/*"></label>
+<form id="share" class="row"><input name="info" maxlength="200" placeholder="Phone, WhatsApp or email"><button>Share my contact</button></form>
+<div class="row"><button id="block">Block</button><button id="report">Report</button><button class="x">Close</button></div><p class="err" id="cerr"></p></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://hcnbgrilqhkvsfkmwgsz.supabase.co','sb_publishable_P8qXvJKbfmic470lPEHllg_Gq1v84cm');
+const CATS=['All','Medical','Nursing','Pharmacy','Dental','Physiotherapy','Allied health','AYUSH','Engineering','Computer apps','Science','Commerce','Management','Arts','Law','Education','Agriculture','School','Other'],SUB={"Medical": ["Anatomy", "Physiology", "Biochemistry", "Pathology", "Microbiology", "Pharmacology", "Forensic medicine", "Community medicine", "ENT", "Ophthalmology", "General medicine", "General surgery", "Obstetrics & gynaecology", "Paediatrics", "Orthopaedics", "Psychiatry", "Dermatology", "Anaesthesia", "Radiology", "Something else"], "Nursing": ["Anatomy", "Physiology", "Sociology", "Psychology", "Nursing foundations (FON)", "Nutrition", "Biochemistry", "AHN 1", "AHN 2", "Microbiology", "Pharmacology", "Pathology & genetics", "Community health nursing", "Child health nursing", "Mental health nursing", "Midwifery & OBG", "Nursing research & statistics", "Nursing management", "Forensic nursing", "Communication & educational technology", "English", "Something else"], "Engineering": ["Mathematics", "Physics", "Chemistry", "Engineering graphics", "Programming", "Computer science & IT", "Electronics & communication", "Electrical", "Mechanical", "Civil", "AI & data science", "Chemical", "Biomedical", "Something else"], "Science": ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology", "Biotechnology", "Computer science", "Statistics", "Microbiology", "Environmental science", "Something else"], "Law": ["Constitutional law", "Criminal law", "Contract law", "Law of torts", "Family law", "Property law", "Company law", "Labour law", "Evidence law", "Civil procedure", "Jurisprudence", "Administrative law", "International law", "Something else"], "School": ["Class 1-5", "Class 6-8", "Class 9", "Class 10", "Plus One", "Plus Two", "Entrance preparation", "Something else"], "Pharmacy":["Pharmaceutics","Pharmacology","Pharmaceutical chemistry","Pharmacognosy","Pharmacy practice","Something else"],"Dental":["Dental anatomy","Dental materials","Oral pathology","Orthodontics","Prosthodontics","Periodontics","Oral surgery","Something else"],"Physiotherapy":["Anatomy","Physiology","Biomechanics","Exercise therapy","Electrotherapy","Orthopaedic physiotherapy","Neuro physiotherapy","Something else"],"Allied health":["Medical lab technology","Radiology & imaging","Optometry","Operation theatre technology","Dialysis technology","Something else"],"AYUSH":["Ayurveda","Homoeopathy","Unani","Siddha","Yoga & naturopathy","Something else"],"Computer apps":["Programming","Data structures","Database systems","Operating systems","Computer networks","Web technology","Something else"],"Commerce":["Accounting","Economics","Business law","Taxation","Auditing","Finance","CA / CMA / CS prep","Something else"],"Management":["Principles of management","Marketing","Human resources","Finance","Operations","Entrepreneurship","Something else"],"Arts":["English","Malayalam","Hindi","History","Political science","Economics","Sociology","Psychology","Journalism","Something else"],"Education":["Child development","Educational psychology","Teaching methods","Curriculum studies","Something else"],"Agriculture":["Agronomy","Horticulture","Soil science","Plant pathology","Animal husbandry","Something else"],"Other": ["Fiction", "Short stories", "Comics & manga", "Action & adventure", "Mystery & thriller", "Romance", "Fantasy & sci-fi", "Biography", "Self-help", "Children’s", "Poetry", "Competitive exams", "Something else"]};
+const $=s=>document.querySelector(s),el=(n,text,cls)=>{const e=document.createElement(n);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b};
+let me=null,books=[],cat='All',editing=null,chat=null,timer,seen='';
+const fail=(sel,e)=>{$(sel+' .err').textContent=e?e.message:''};
+const fill=(sel,list,first)=>{sel.replaceChildren();if(first){const o=el('option',first);o.value='';sel.append(o)}list.forEach(x=>sel.append(el('option',x)))};
+const pub=path=>db.storage.from('books').getPublicUrl(path).data.publicUrl;
+document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#chat').onclose=()=>{clearInterval(timer);chat=null};
+
+async function session(){
+ const u=(await db.auth.getUser()).data.user;me=null;
+ if(u){const {data}=await db.from('profiles').select().eq('id',u.id).maybeSingle();if(data)me=data;else $('#prof').showModal()}
+ $('#acct').textContent=me?'Sign out '+me.avatar+' '+me.username:'Sign in';load()}
+$('#acct').onclick=async()=>{if(!me)return $('#auth').showModal();await db.auth.signOut();session()};
+$('#authF').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),up=e.submitter.value==='up';
+ const {data,error}=up?await db.auth.signUp({...v,options:{emailRedirectTo:location.href.split('#')[0]}}):await db.auth.signInWithPassword(v);
+ fail('#authF',error);if(error)return;if(!data.session){$('#authF .err').textContent='Check your email to confirm, then sign in.';return}$('#auth').close();session()};
+$('#profF').onsubmit=async e=>{e.preventDefault();const u=(await db.auth.getUser()).data.user;
+ const {error}=await db.from('profiles').insert({id:u.id,...Object.fromEntries(new FormData(e.target))});
+ fail('#profF',error);if(!error){$('#prof').close();session()}};
+
+async function load(){const {data,error}=await db.from('books').select('*,profiles(username,avatar)').order('id',{ascending:false}).limit(200);
+ books=data||[];draw();if(error)$('#list').textContent=error.message}
+function draw(){
+ const q=$('#q').value.toLowerCase(),L=$('#list');L.replaceChildren();
+ [...$('#shelf').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cat));
+ books.filter(b=>(cat==='All'||b.c===cat)&&(!$('#sub').value||b.g===$('#sub').value)&&[b.t,b.l,b.c,b.g].join(' ').toLowerCase().includes(q)).forEach(b=>{
+  const d=el('div','','book'),g=el('div','',b.imgs.length?'gal':'pic');
+  if(!b.imgs.length)g.textContent=b.t;
+  b.imgs.forEach(p=>{const m=el('img','','pic');m.src=pub(p);m.alt=b.t;m.onclick=()=>window.open(m.src,'_blank');g.append(m)});
+  d.append(g,el('strong',b.t),el('p',[b.c,b.g,b.k,b.l,b.s,b.n>1?b.n+' copies':''].filter(Boolean).join(', ')),el('p',b.details),el('span','₹'+b.p,'price'),el('p',b.profiles.avatar+' '+b.profiles.username+(b.imgs.length>1?' · swipe for '+b.imgs.length+' photos':'')));
+  if(me&&me.id===b.seller){const x=btn('Delete / sold',async()=>{if(!x.dataset.ok){x.dataset.ok=1;x.textContent='Tap again to delete';return}
+     const {error}=await db.from('books').delete().eq('id',b.id);if(!error&&b.imgs.length)await db.storage.from('books').remove(b.imgs);load()});
+   d.append(btn('Edit',()=>sell(b)),x)}else d.append(btn('Chat',()=>start(b)));
+  L.append(d)});
+ if(!L.children.length)L.append(el('p','No books here yet.'))}
+
+const F=$('#f').elements;
+const genre=()=>fill(F.g,SUB[F.c.value]||['Something else']);
+function sell(b){if(!me)return $('#auth').showModal();$('#f').reset();fail('#f');editing=b||null;genre();
+ if(b){['t','c','p','k','s','n','l','details'].forEach(k=>F[k].value=b[k]??'');genre();if([...F.g.options].some(o=>o.value===b.g))F.g.value=b.g;else{F.g.value='Something else';F.o.value=b.g||''}}
+ $('#sell').showModal()}
+const shrink=file=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const r=Math.min(1,900/Math.max(i.width,i.height)),c=el('canvas');c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.75)};i.onerror=()=>rej(new Error('Could not read that photo'));i.src=URL.createObjectURL(file)});
+async function upload(bucket,folder,file){const path=folder+'/'+crypto.randomUUID()+'.jpg';const {error}=await db.storage.from(bucket).upload(path,await shrink(file),{contentType:'image/jpeg'});if(error)throw error;return path}
+$('#f').onsubmit=async e=>{e.preventDefault();const save=e.submitter;save.disabled=true;
+ try{const v=Object.fromEntries(new FormData(e.target)),files=[...F.img.files].slice(0,4);delete v.img;
+  if(v.g==='Something else'&&v.o.trim())v.g=v.o.trim();delete v.o;
+  if(files.length)v.imgs=await Promise.all(files.map(f=>upload('books',me.id,f)));
+  const {error}=editing?await db.from('books').update(v).eq('id',editing.id):await db.from('books').insert(v);if(error)throw error;
+  if(editing&&v.imgs&&editing.imgs.length)await db.storage.from('books').remove(editing.imgs);
+  $('#sell').close();load()}catch(x){fail('#f',x)}save.disabled=false};
+
+async function start(b){if(!me)return $('#auth').showModal();
+ let {data}=await db.from('chats').select().eq('book',b.id).eq('buyer',me.id).maybeSingle();
+ if(!data){const r=await db.from('chats').insert({book:b.id,seller:b.seller,title:b.t}).select().single();if(r.error){$('#q').placeholder='Chat is not available for this listing';return}data=r.data}
+ open_(data,b.profiles)}
+$('#chatsBtn').onclick=async()=>{if(!me)return $('#auth').showModal();
+ const {data}=await db.from('chats').select('*,b:profiles!chats_buyer_fkey(username,avatar),sl:profiles!chats_seller_fkey(username,avatar)').order('id',{ascending:false});
+ const L=$('#chats');L.replaceChildren();(data||[]).forEach(c=>{const o=c.buyer===me.id?c.sl:c.b;const row=el('div','','row');row.append(btn(o.avatar+' '+o.username+' · '+c.title,()=>{$('#inbox').close();open_(c,o)}));L.append(row)});
+ if(!L.children.length)L.append(el('p','No chats yet.'));$('#inbox').showModal()};
+function open_(c,other){chat=c;seen='';$('#who').textContent=other.avatar+' '+other.username+' · '+c.title;$('#msgs').replaceChildren();$('#cerr').textContent='';$('#chat').showModal();refresh();clearInterval(timer);timer=setInterval(refresh,4000)}
+async function refresh(){const c=chat;if(!c)return;const {data}=await db.from('messages').select().eq('chat',c.id).order('id');
+ const key=(data||[]).map(m=>m.id).join();if(!data||chat!==c||key===seen)return;seen=key;
+ const nodes=await Promise.all(data.map(async m=>{const mine=m.sender===me.id,d=el('div',m.body,'m'+(mine?' me':''));
+  if(m.img){const r=await db.storage.from('chat').createSignedUrl(m.img,3600);if(r.data){const i=el('img');i.src=r.data.signedUrl;i.alt='Shared photo';d.append(i)}}
+  if(mine&&m.contact)d.append(btn('Hide my contact',async()=>{await db.from('messages').delete().eq('id',m.id);refresh()}));return d}));
+ $('#msgs').replaceChildren(...nodes);$('#msgs').scrollTop=1e9}
+async function post(row){const {error}=await db.from('messages').insert({chat:chat.id,...row});$('#cerr').textContent=error?'Not sent. One of you may be blocked.':'';refresh();return !error}
+$('#send').onsubmit=async e=>{e.preventDefault();const f=e.target,body=f.elements.body.value.trim();if(body&&await post({body}))f.reset()};
+$('#share').onsubmit=async e=>{e.preventDefault();const f=e.target,info=f.elements.info.value.trim();if(info&&await post({body:'My contact: '+info,contact:true}))f.reset()};
+$('#pic').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{await post({img:await upload('chat',chat.id,file)})}catch(x){$('#cerr').textContent=x.message}e.target.value=''};
+$('#block').onclick=async()=>{const other=chat.buyer===me.id?chat.seller:chat.buyer;const {error}=await db.from('blocks').insert({blocked:other});$('#cerr').textContent=error?'Already blocked.':'Blocked. Neither of you can send messages.'};
+$('#report').onclick=async()=>{const reason=$('#send').elements.body.value.trim();if(!reason){$('#cerr').textContent='Type the reason in the message box, then tap Report.';return}
+ const {error}=await db.from('reports').insert({chat:chat.id,reason});$('#cerr').textContent=error?error.message:'Reported.';if(!error)$('#send').reset()};
+
+CATS.forEach(c=>{$('#shelf').append(btn(c,()=>{cat=c;fill($('#sub'),SUB[c]||[],'All subjects');$('#sub').hidden=!SUB[c];draw()}));if(c!=='All')F.c.append(el('option',c))});
+F.c.onchange=genre;$('#q').oninput=draw;$('#sub').onchange=draw;$('#sellBtn').onclick=()=>sell();
+session();
+</script>
+</html>
